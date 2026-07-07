@@ -78,13 +78,18 @@ $(call add_files_cc,$(call listf_cc,$(LIBDIR)),libs,)
 # -------------------------------------------------------------------
 # kernel
 
-KINCLUDE	+= kern/init/ \
-		   kern/mm/ \
-		   kern/libs/
+KINCLUDE    += kern/init/ \
+               kern/mm/ \
+               kern/libs/ \
+               kern/trap/ \
+               kern/driver/ \
+               kern/debug/
 
-KSRCDIR		+= kern/init \
-		   kern/libs
-
+KSRCDIR     += kern/init \
+               kern/libs \
+               kern/trap \
+               kern/driver \
+               kern/debug
 KCFLAGS		+= $(addprefix -I,$(KINCLUDE))
 
 $(call add_files_cc,$(call listf_cc,$(KSRCDIR)),kernel,$(KCFLAGS))
